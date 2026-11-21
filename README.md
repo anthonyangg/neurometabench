@@ -1,5 +1,7 @@
 # neurometabench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24409322.svg)](https://doi.org/10.5281/zenodo.24409322)
+
 **neurometabench** is a structured dataset of neuroimaging meta-analyses designed to benchmark methods for automatically reconstructing meta-analyses using AI.
 
 It links expert curation records across the stages of a systematic review: the review's stated search and eligibility criteria, its research-article inclusion decisions, the individual analyses selected for each meta-analysis, and a reference map built from those analyses. The initial set of meta-analyses was sourced primarily from Dr. Angie Laird’s laboratory.
@@ -27,7 +29,7 @@ Also included:
 
 ## Reference maps
 
-Each benchmark meta-analysis has an MKDA reference map (10 mm kernel, approximate null, FDR q = 0.05, NiMARE 0.21.0). The maps are not tracked in git: the v1.0 release archive includes them under `analysis/<project>/<target>/`. To rebuild them:
+Each benchmark meta-analysis has an MKDA reference map (10 mm kernel, approximate null, FDR q = 0.05, NiMARE 0.21.0). The maps are not tracked in git: the v1.0 archive on [Zenodo](https://doi.org/10.5281/zenodo.24409323) includes them under `analysis/<project>/<target>/`. To rebuild them:
 
 ```bash
 pixi run -e nimare021 python scripts/run_meta_analyses.py
@@ -42,6 +44,14 @@ pixi run -e nimare021 python scripts/run_meta_analyses.py
 - `run_meta_analyses.py`, `nimads_meta.py`, `map_mask.py`: build the reference maps
 
 The data paper's analyses and figures live in the companion repo [nmb-paper](https://github.com/adelavega/nmb-paper). It expects this checkout beside it as `../neurometabench`, or at the path in `NMB_ROOT`.
+
+## Citation
+
+The v1.0 release, with the reference maps, is archived on Zenodo:
+
+> de la Vega, A., Kent, J. D., Yang, A., Guarnera, S. C., Louis, R., Morawetz, C., & Laird, A. R. (2026). *NeuroMetaBench: An expert-curated benchmark for evaluating automated neuroimaging meta-analysis* (v1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24409323
+
+https://doi.org/10.5281/zenodo.24409322 always resolves to the latest version.
 
 ## License
 

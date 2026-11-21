@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use NeuroMetaBench, please cite it as below."
+title: "NeuroMetaBench: An expert-curated benchmark for evaluating automated neuroimaging meta-analysis"
+type: dataset
+version: v1.0
+date-released: 2026-11-21
+doi: 10.5281/zenodo.24409323
+license: MIT
+repository-code: "https://github.com/neurostuff/neurometabench"
+authors:
+  - family-names: de la Vega
+    given-names: Alejandro
+  - family-names: Kent
+    given-names: James D.
+  - family-names: Yang
+    given-names: Anthony
+  - family-names: Guarnera
+    given-names: Shaliha C.
+  - family-names: Louis
+    given-names: Riya
+  - family-names: Morawetz
+    given-names: Carmen
+  - family-names: Laird
+    given-names: Angela R.
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24409323
+    description: "v1.0 (this version)"
+  - type: doi
+    value: 10.5281/zenodo.24409322
+    description: "All versions (resolves to the latest)"
