@@ -2,74 +2,47 @@
 
 **neurometabench** is a structured dataset of neuroimaging meta-analyses designed to benchmark methods for automatically reconstructing meta-analyses using AI.
 
-The initial set of meta-analyses was sourced primarily from Dr. Angie Laird’s laboratory, with metadata manually curated for each study. Our long-term goal is to expand this resource to include a broader range of meta-analytic datasets and to develop methods that leverage large language models (LLMs) for automatic extraction of meta-analytic information from full-text articles.
+It links expert curation records across the stages of a systematic review: the review's stated search and eligibility criteria, its research-article inclusion decisions, the individual analyses selected for each meta-analysis, and a reference map built from those analyses. The initial set of meta-analyses was sourced primarily from Dr. Angie Laird’s laboratory.
 
 ---
 
-## Dataset contents
+## Contents
 
-For each study, the dataset includes:
+The records are organised in three tiers, linked by the review article's PMID (`meta_pmid`) and each research article's PMID (`study_pmid`, with DOI as a fallback).
 
-* **Publication metadata** (e.g., PMID)
-* **Identification criteria** (e.g., search parameters, methods used to find studies, total number of records identified)
-* **Study objectives and inclusion/exclusion criteria**
-* **Final list and count of included studies**
+| Tier | Files | What they hold |
+|---|---|---|
+| Protocol | `data/meta_datasets.csv` | One row per registered review article: topic, method, modality, search, inclusion and exclusion criteria, and record counts, as stated in the publication |
+| Inclusion | `data/included_studies.csv` | The research articles each review included |
+| | `data/all_studies.csv`, `data/all_studies_annotated*.csv` | Candidate search pools, with screening decisions and reasons where the authors provided them |
+| Analysis | `data/nimads/<project>/merged/nimads_studyset.json` | Analyses and coordinates in [NiMADS](https://github.com/neurostuff/NIMADS) format, grouped by research article |
+| | `data/nimads/<project>/merged/nimads_annotation.json` | Each analysis's membership in the review's meta-analyses |
+| | `data/selected_targets.csv` | The 35 meta-analyses used as benchmark targets |
 
-For studies sourced from Dr. Laird’s lab, we additionally provide the original analyses and corresponding coordinate data, enabling direct replication of published results.
-*(TODO: Convert these analyses to NiMADS format for replication within NiMARE.)*
+Also included:
 
-The MKDA reference maps are built into `analysis/<project>/<target>/` (not tracked) with
-`pixi run -e nimare021 python scripts/run_meta_analyses.py`. `scripts/` also holds the curation
-tools that produce `data/`. The data paper's analyses, figures and manuscript drafts live in the
-companion repo [nmb-paper](https://github.com/adelavega/nmb-paper). It expects this checkout beside it as
-`../neurometabench`, or at the path in `NMB_ROOT`.
+- **`data/brain_mask_mni152_2mm.nii.gz`:** the MNI152 2 mm brain mask used for the reference maps.
+- **`raw/meta-datasets/`:** the source files as received, such as Sleuth coordinate files and spreadsheets. Copies of the source papers themselves are not distributed.
+- **`raw/fuzzy_match_study_to_pmcid/`:** the reviewed matches linking coordinate entries to publications.
 
----
+## Reference maps
 
-## Repository structure
+Each benchmark meta-analysis has an MKDA reference map (10 mm kernel, approximate null, FDR q = 0.05, NiMARE 0.21.0). The maps are not tracked in git: the v1.0 release archive includes them under `analysis/<project>/<target>/`. To rebuild them:
 
-All structured data files are located under the **`data/`** directory.
-
-### Metadata tables
-
-* **`included_studies.tsv`** – Links meta-analyses to their included studies.
-* **`meta_datasets_pmid.txt`** – Reference list of PMIDs/PMCIDs for meta-analyses.
-* **`meta_datasets.tsv`** – Curated annotations for each meta-analysis (study characteristics, inclusion/exclusion criteria, search details, etc.).
-
-### Full-text study data
-
-In addition to metadata tables, neurometabench provides the **fetched text and extracted data** for both meta-analyses and their included studies:
-
-* **Meta-analysis study data** → `data/meta-studies/`
-* **Individual included studies** → `data/studies/`
-
-Each contains two subfolders:
-
-* **`pmc-oa/`** – Studies available in PubMed Central Open Access (included in this repository).
-* **`ace/`** – Non–open-access studies (not distributed on GitHub; must be obtained manually).
-
----
-
-## Directory overview
-
-```
-data/
-├── included_studies.tsv
-├── meta_datasets_annotated_pmid_pmcids.txt
-├── meta_datasets_annotated.tsv 
-│
-├── meta-studies/
-│   ├── pmc-oa/   # Open-access meta-analysis full texts and extracted tables
-│   └── ace/      # Non–open-access meta-analyses (not included in repo)
-│
-└── studies/
-    ├── pmc-oa/   # Open-access included study full texts and extracted tables
-    └── ace/      # Non–open-access included studies (not included in repo)
+```bash
+pixi run -e nimare021 python scripts/run_meta_analyses.py
 ```
 
----
+## Scripts
 
-## Availability
+- `convert_sleuth_to_nimads.py`, `convert_dementia_xlsx_to_nimads.py`: convert source coordinate files to NiMADS
+- `fuzzy_match_analysis_to_pmid.py`: match converted entries to the review's included PMIDs, for human review
+- `normalize_spreadsheet.py`, `merge_annotations.py`: normalise the screening spreadsheet and merge its decisions into the candidate-pool table
+- `fetch_titles.py`, `pre_process.py`: add titles, years and first authors to PMID tables, and convert PMIDs to PMCIDs
+- `run_meta_analyses.py`, `nimads_meta.py`, `map_mask.py`: build the reference maps
 
-* A subset of meta-analyses are **openly available in PubMed Central (PMC)**. For these, full text and tables have been fetched and processed.
-* For studies **not available in PMC**, the full text must be downloaded manually and information extracted by hand.
+The data paper's analyses and figures live in the companion repo [nmb-paper](https://github.com/adelavega/nmb-paper). It expects this checkout beside it as `../neurometabench`, or at the path in `NMB_ROOT`.
+
+## License
+
+MIT; see [LICENSE](LICENSE).

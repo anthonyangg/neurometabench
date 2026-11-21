@@ -51,3 +51,9 @@ data/studies/ace/
 .DS_Store
 analysis_pre021_nimare0.2.1/
 analysis_nimare021/
+
+# office lock files
+.~lock.*
+
+# copies of source papers and submitted manuscripts are not redistributed
+raw/**/*.pdf
